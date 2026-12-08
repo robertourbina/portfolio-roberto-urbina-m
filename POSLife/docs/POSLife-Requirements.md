@@ -4,9 +4,9 @@
 |---|---|
 | Project | POSLife, point of sale for a hardware store in Mexico |
 | Document | Requirements specification (Section 1) |
-| Version | 1.0 |
-| Status | Approved and frozen. Requirements baseline for the database design and later stages |
-| Date | Created 2026-11-24, approved 2026-11-25 |
+| Version | 1.1 |
+| Status | Approved and frozen. Requirements baseline for the database design and later stages. Version 1.1 adds the Customers amendments listed in chapter 19 |
+| Date | Created 2026-11-24, approved 2026-11-25, version 1.1 approved 2026-12-07 |
 | Change control | Changes only for a very important reason and with the owner's authorization. Every change is listed in chapter 19 |
 | Document language | English |
 | Application language | Spanish (interface, tickets and reports) |
@@ -777,7 +777,7 @@ Rules are in chapter 4 (global sequences, continuous, never reused, generated in
 
 ## 19. Amendments to frozen sections
 
-Each addition was requested or authorized by the owner during the requirements review. No rule of the original section changed.
+Each addition was requested or authorized by the owner, during the requirements review (the first six rows) and during the database design of the Customers block (the last eight rows, authorized on 2026-12-04). No rule of the original section changed.
 
 | Section | Addition | Reason |
 |---|---|---|
@@ -787,6 +787,14 @@ Each addition was requested or authorized by the owner during the requirements r
 | Sales | Sale origin "captured after an outage" and paper ticket number | Post-outage capture (chapter 16) |
 | Sales | "Allow with authorization" added as an option of the zero-stock setting | Inventory flagged list (chapter 13) |
 | Products | Receiving inspection specs field | Quarantine and inspection (chapter 12) |
+| Customers | Special customer prices can have start and end dates. A report lists prices without a valid period. An expired price is applied only with supervisor authorization, using the last expired price | Contractor price agreements (chapter 9) |
+| Customers | Received payments can be cancelled, keeping the receipt number, with reversing entries | Correction of cashier errors |
+| Customers | A payment larger than the open items stays as a balance in favor (P1). Its refund in cash or store credit needs authorization (P2) | Money received on account (chapter 9) |
+| Customers | Default price tier, credit days and credit limit by customer type | Faster, consistent customer creation |
+| Customers | Customer notes have two types: register alert and internal note | Collection comments must not show at the register |
+| Customers | Temporary credit limit increase with end date and authorization (P2), and credit review date (P2) | Large one-off jobs, periodic credit review |
+| Customers | Receivable adjustments (discount, write-off) with reason and authorization (use in P2) | Closing small or uncollectible balances |
+| Customers and prepared items | Customer ID (card or barcode) structure prepared, switched off, use in P2 with loyalty | Future loyalty cards (chapters 9 and 20) |
 
 The authorization dates were not recorded in this document and can be added from the project history.
 
@@ -804,6 +812,7 @@ The authorization dates were not recorded in this document and can be added from
 | Customers | Interest on overdue balances |
 | Security | Tamper-evident audit log |
 | Operations | Offline mode for registers, accounting export, archiving |
+| Customers | Customer ID (card or barcode) structure, use in Phase 2 with loyalty |
 
 ---
 
