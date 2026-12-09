@@ -4,9 +4,9 @@
 |---|---|
 | Project | POSLife, point of sale for a hardware store in Mexico |
 | Document | Requirements specification (Section 1) |
-| Version | 1.1 |
-| Status | Approved and frozen. Requirements baseline for the database design and later stages. Version 1.1 adds the Customers amendments listed in chapter 19 |
-| Date | Created 2026-11-24, approved 2026-11-25, version 1.1 approved 2026-12-07 |
+| Version | 1.2 |
+| Status | Approved and frozen. Requirements baseline for the database design and later stages. Versions 1.1 and 1.2 add the amendments listed in chapter 19 |
+| Date | Created 2026-11-24, approved 2026-11-25, version 1.1 approved 2026-12-07, version 1.2 approved 2026-12-09 |
 | Change control | Changes only for a very important reason and with the owner's authorization. Every change is listed in chapter 19 |
 | Document language | English |
 | Application language | Spanish (interface, tickets and reports) |
@@ -777,7 +777,7 @@ Rules are in chapter 4 (global sequences, continuous, never reused, generated in
 
 ## 19. Amendments to frozen sections
 
-Each addition was requested or authorized by the owner, during the requirements review (the first six rows) and during the database design of the Customers block (the last eight rows, authorized on 2026-12-04). No rule of the original section changed.
+Each addition was requested or authorized by the owner, during the requirements review (the first six rows) during the database design of the Customers block (the next eight rows, authorized on 2026-12-04) and of the Sales block (the last row, authorized on 2026-12-09). No rule of the original section changed.
 
 | Section | Addition | Reason |
 |---|---|---|
@@ -795,6 +795,7 @@ Each addition was requested or authorized by the owner, during the requirements 
 | Customers | Temporary credit limit increase with end date and authorization (P2), and credit review date (P2) | Large one-off jobs, periodic credit review |
 | Customers | Receivable adjustments (discount, write-off) with reason and authorization (use in P2) | Closing small or uncollectible balances |
 | Customers and prepared items | Customer ID (card or barcode) structure prepared, switched off, use in P2 with loyalty | Future loyalty cards (chapters 9 and 20) |
+| Sales | Return window: a configurable number of days after the sale, off by default, after which a return needs the authorization of an administrator | Control of late returns (chapter 6.7) |
 
 The authorization dates were not recorded in this document and can be added from the project history.
 
