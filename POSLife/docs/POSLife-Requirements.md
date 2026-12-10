@@ -4,9 +4,9 @@
 |---|---|
 | Project | POSLife, point of sale for a hardware store in Mexico |
 | Document | Requirements specification (Section 1) |
-| Version | 1.2 |
-| Status | Approved and frozen. Requirements baseline for the database design and later stages. Versions 1.1 and 1.2 add the amendments listed in chapter 19 |
-| Date | Created 2026-11-24, approved 2026-11-25, version 1.1 approved 2026-12-07, version 1.2 approved 2026-12-09 |
+| Version | 1.3 |
+| Status | Approved and frozen. Requirements baseline for the database design and later stages. Versions 1.1 to 1.3 add the amendments listed in chapter 19 |
+| Date | Created 2026-11-24, approved 2026-11-25, version 1.1 approved 2026-12-07, version 1.2 approved 2026-12-09, version 1.3 approved 2026-12-10 |
 | Change control | Changes only for a very important reason and with the owner's authorization. Every change is listed in chapter 19 |
 | Document language | English |
 | Application language | Spanish (interface, tickets and reports) |
@@ -777,7 +777,7 @@ Rules are in chapter 4 (global sequences, continuous, never reused, generated in
 
 ## 19. Amendments to frozen sections
 
-Each addition was requested or authorized by the owner, during the requirements review (the first six rows) during the database design of the Customers block (the next eight rows, authorized on 2026-12-04) and of the Sales block (the last row, authorized on 2026-12-09). No rule of the original section changed.
+Each addition was requested or authorized by the owner, during the requirements review (the first six rows) during the database design of the Customers block (the next eight rows, authorized on 2026-12-04) of the Sales block (the next row, authorized on 2026-12-09) and of the Cash block (the last twelve rows, authorized on 2026-12-10). No rule of the original section changed.
 
 | Section | Addition | Reason |
 |---|---|---|
@@ -796,6 +796,18 @@ Each addition was requested or authorized by the owner, during the requirements 
 | Customers | Receivable adjustments (discount, write-off) with reason and authorization (use in P2) | Closing small or uncollectible balances |
 | Customers and prepared items | Customer ID (card or barcode) structure prepared, switched off, use in P2 with loyalty | Future loyalty cards (chapters 9 and 20) |
 | Sales | Return window: a configurable number of days after the sale, off by default, after which a return needs the authorization of an administrator | Control of late returns (chapter 6.7) |
+| Cash | Recount before closing when the difference is above the threshold, keeping every count | Many differences are counting errors |
+| Cash | Forced closing of a forgotten session by a supervisor, with reason and flag | A cashier who leaves without closing would block the register and the end of day |
+| Cash | Day lock: after the daily closing, a business date accepts only authorized correcting entries | Keeps the closed day and the bank deposit consistent |
+| Cash | Standard float per register, suggested opening amount from the previous float, and an alert when the opening count differs | Fewer opening errors, earlier detection of shortages |
+| Cash | Transfers from the safe to a drawer for change, recorded in the safe ledger | The change that enters a drawer has a source |
+| Cash | Safe ledger and count, bank accounts catalog and deposit slip reference | Reconciliation of the bank deposit with the safe |
+| Cash | Spot count by a supervisor during a session (P2) | Loss prevention |
+| Cash | Counterfeit or damaged bill record as a cash loss with reason and evidence (use in P2), with its own document number | A real loss, kept apart from counting differences |
+| Cash | Follow-up status of cash differences: Open, Investigated, Explained, Closed (P2) | Differences do not stay without an owner |
+| Cash | At the final cut, the cash counted minus the float left in the drawer moves to the safe in the same transaction as a safe drop | The safe ledger must match the real cash |
+| Cash | Configurable interval for counting the safe and the petty cash fund, with an alert when a count is overdue | Periodic control of the store's cash |
+| Cash | A failed backup before a final cut never stops the cut. The failure is flagged on the cut and the administrator is alerted | The cash process must never depend on the backup |
 
 The authorization dates were not recorded in this document and can be added from the project history.
 
