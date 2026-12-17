@@ -4,9 +4,9 @@
 |---|---|
 | Project | POSLife, point of sale for a hardware store in Mexico |
 | Document | Requirements specification (Section 1) |
-| Version | 1.3 |
-| Status | Approved and frozen. Requirements baseline for the database design and later stages. Versions 1.1 to 1.3 add the amendments listed in chapter 19 |
-| Date | Created 2026-11-24, approved 2026-11-25, version 1.1 approved 2026-12-07, version 1.2 approved 2026-12-09, version 1.3 approved 2026-12-10 |
+| Version | 1.4 |
+| Status | Approved and frozen. Requirements baseline for the database design and later stages. Versions 1.1 to 1.4 add the amendments listed in chapter 19 |
+| Date | Created 2026-11-24, approved 2026-11-25, version 1.1 approved 2026-12-07, version 1.2 approved 2026-12-09, version 1.3 approved 2026-12-10, version 1.4 approved 2026-12-15 |
 | Change control | Changes only for a very important reason and with the owner's authorization. Every change is listed in chapter 19 |
 | Document language | English |
 | Application language | Spanish (interface, tickets and reports) |
@@ -777,7 +777,7 @@ Rules are in chapter 4 (global sequences, continuous, never reused, generated in
 
 ## 19. Amendments to frozen sections
 
-Each addition was requested or authorized by the owner, during the requirements review (the first six rows) during the database design of the Customers block (the next eight rows, authorized on 2026-12-04) of the Sales block (the next row, authorized on 2026-12-09) and of the Cash block (the last twelve rows, authorized on 2026-12-10). No rule of the original section changed.
+Each addition was requested or authorized by the owner, during the requirements review (the first six rows) during the database design of the Customers block (the next eight rows, authorized on 2026-12-04) of the Sales block (the next row, authorized on 2026-12-09) of the Cash block (the next twelve rows, authorized on 2026-12-10) and of the Quotes and orders block (the last 15 rows, authorized on 2026-12-15). No rule of the original section changed.
 
 | Section | Addition | Reason |
 |---|---|---|
@@ -808,6 +808,21 @@ Each addition was requested or authorized by the owner, during the requirements 
 | Cash | At the final cut, the cash counted minus the float left in the drawer moves to the safe in the same transaction as a safe drop | The safe ledger must match the real cash |
 | Cash | Configurable interval for counting the safe and the petty cash fund, with an alert when a count is overdue | Periodic control of the store's cash |
 | Cash | A failed backup before a final cut never stops the cut. The failure is flagged on the cut and the administrator is alerted | The cash process must never depend on the backup |
+| Quotes and orders | A quote can be converted into an order, in full or in part, keeping the locked prices | A quote often becomes a reserved order |
+| Quotes and orders | An expired quote can be re-priced as a new revision with current prices, keeping the history | Faster than retyping the quote |
+| Quotes and orders | Reusable standard conditions for quotes, orders and layaways | Consistent wording |
+| Quotes and orders | Order prices are locked when the order is confirmed and changed only by a supervisor | The customer pays what was agreed |
+| Quotes and orders | Changes to a confirmed order are logged with a reason | Traceability of quantities and dates |
+| Quotes and orders | Each deposit is tied to its order or layaway and keeps its own remaining amount, and a report lists the money held for customers by age | Deposits are money the store owes |
+| Quotes and orders | A blocked customer cannot confirm an order, and a quote shows a warning for a blocked or overdue customer | Avoids reserving stock and taking deposits where the store should not serve |
+| Quotes and orders | Delivery contact on the delivery, and one delivery note per trip when an order ships in parts | The driver needs a contact, and an order can ship in several trips |
+| Quotes and orders | Stored copies of quotes sent, delivery notes, deposit receipts and layaway agreements | The exact original can be reprinted |
+| Quotes and orders | Alerts for orders past the promised date, quotes about to expire, layaways near their limit and deliveries not closed the same day | Follow-up without manual checks |
+| Quotes and orders | Phase 2: delivery photo and time windows, repeat an order, open orders and deposits in the customer summary | Proof, speed and a better view at the register |
+| Quotes and orders | A delivery note made by mistake before dispatch can be Cancelled, and keeps its number | Numbered documents are never deleted |
+| Quotes and orders | A locked quote price below the current cost is honored at conversion only with supervisor authorization, and a quote shows a warning when a line is below cost | A locked price is a promise to the customer, and chapter 10.4 blocks sales below cost |
+| Quotes and orders | Phase 2: customer notices by email or WhatsApp (order ready for pickup, delivery on route, quote about to expire) | Fewer calls to the customers |
+| Quotes and orders | Phase 2: the lines of a quote can be imported from an Excel list | Contractors send material lists |
 
 The authorization dates were not recorded in this document and can be added from the project history.
 
