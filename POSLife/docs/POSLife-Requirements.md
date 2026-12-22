@@ -4,9 +4,9 @@
 |---|---|
 | Project | POSLife, point of sale for a hardware store in Mexico |
 | Document | Requirements specification (Section 1) |
-| Version | 1.4 |
-| Status | Approved and frozen. Requirements baseline for the database design and later stages. Versions 1.1 to 1.4 add the amendments listed in chapter 19 |
-| Date | Created 2026-11-24, approved 2026-11-25, version 1.1 approved 2026-12-07, version 1.2 approved 2026-12-09, version 1.3 approved 2026-12-10, version 1.4 approved 2026-12-15 |
+| Version | 1.5 |
+| Status | Approved and frozen. Requirements baseline for the database design and later stages. Versions 1.1 to 1.5 add the amendments listed in chapter 19 |
+| Date | Created 2026-11-24, approved 2026-11-25, version 1.1 approved 2026-12-07, version 1.2 approved 2026-12-09, version 1.3 approved 2026-12-10, version 1.4 approved 2026-12-15, version 1.5 approved 2026-12-18 |
 | Change control | Changes only for a very important reason and with the owner's authorization. Every change is listed in chapter 19 |
 | Document language | English |
 | Application language | Spanish (interface, tickets and reports) |
@@ -777,7 +777,7 @@ Rules are in chapter 4 (global sequences, continuous, never reused, generated in
 
 ## 19. Amendments to frozen sections
 
-Each addition was requested or authorized by the owner, during the requirements review (the first six rows) during the database design of the Customers block (the next eight rows, authorized on 2026-12-04) of the Sales block (the next row, authorized on 2026-12-09) of the Cash block (the next twelve rows, authorized on 2026-12-10) and of the Quotes and orders block (the last 15 rows, authorized on 2026-12-15). No rule of the original section changed.
+Each addition was requested or authorized by the owner: the first six rows during the requirements review; the next eight rows during the database design of the Customers block (authorized on 2026-12-04); the next row for the Sales block (2026-12-09); the next twelve rows for the Cash block (2026-12-10); the next fifteen rows for the Quotes and orders block (2026-12-15); and the last 19 rows for the Purchases block (the first eleven authorized on 2026-12-17 and the others on 2026-12-18). No rule of the original section changed.
 
 | Section | Addition | Reason |
 |---|---|---|
@@ -823,6 +823,25 @@ Each addition was requested or authorized by the owner, during the requirements 
 | Quotes and orders | A locked quote price below the current cost is honored at conversion only with supervisor authorization, and a quote shows a warning when a line is below cost | A locked price is a promise to the customer, and chapter 10.4 blocks sales below cost |
 | Quotes and orders | Phase 2: customer notices by email or WhatsApp (order ready for pickup, delivery on route, quote about to expire) | Fewer calls to the customers |
 | Quotes and orders | Phase 2: the lines of a quote can be imported from an Excel list | Contractors send material lists |
+| Purchases | Supplier cost is entered per supplier pack, with a conversion to base units, and orders and receipts are in packs | Suppliers sell boxes and bags, the store counts pieces and kilograms |
+| Purchases | A preferred supplier per product, and reorder suggestions that count the quantity already on order and skip products On hold | A default supplier and no duplicate orders |
+| Purchases | Purchase requirements grouped by preferred supplier into draft purchase orders | Chapter 12.2 starts from a requirement |
+| Purchases | A supplier document can be entered with net prices, tax-included prices or a global tax amount, and the system derives the net cost | Suppliers show tax in different ways |
+| Purchases | The goods receipt and the supplier invoice are separate documents, with a combined entry that creates both from one supplier document | Small suppliers issue only one document |
+| Purchases | Informal (non-fiscal) supplier documents are accepted, with no recoverable tax | Small suppliers without invoices |
+| Purchases | Receiving tolerance: a warning when the quantity received or the price differs from the order by more than a configured percentage | Errors at the dock |
+| Purchases | Duplicate supplier invoice detection, one payment applied to several invoices, and credit notes applied to later invoices | Common payables errors and practices |
+| Purchases | Receipts and payments are never edited or deleted, and corrections are reversals with authorization | Same rule as the other documents |
+| Purchases | Labels requested at receiving when a cost or price changes | Shelf labels stay correct |
+| Purchases | Phase 2: supplier statement reconciliation, actual versus promised lead time per supplier, and supplier cases with their own number | Control of suppliers |
+| Purchases | The pending lines of a partially received purchase order can be closed with a reason | Suppliers often ship short, and the order should not stay late forever |
+| Purchases | A warning when a purchase order plus the open payables of the supplier exceed its credit limit | The credit limit stored for the supplier is used |
+| Purchases | Supplier price as a list price plus up to two cascading discounts, with the net cost derived | Hardware suppliers price this way |
+| Purchases | One goods receipt can cover several purchase orders of the same supplier, and the supplier pack barcode can be used to receive | A delivery often serves several orders, and the scanned code is often the box code |
+| Purchases | At receiving, a product without a barcode gets an internal barcode and a label request | Chapter 7.1 asks for internal barcodes for products without one |
+| Purchases | Phase 2: blind receiving as a setting | Loss prevention |
+| Purchases | Phase 2: quick creation of an unknown product from the receiving screen, On hold, linked to the supplier part number | New items arrive and the receiver should not stop the work |
+| Purchases | Phase 2: change log for purchase orders after they are sent | Traceability |
 
 The authorization dates were not recorded in this document and can be added from the project history.
 
